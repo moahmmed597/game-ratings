@@ -1,0 +1,8 @@
+{
+    "$schema": "https://raw.githubusercontent.com/SteamClientHomebrew/Millennium/main/src/sys/plugin-schema.json",
+    "name": "game-ratings",
+    "common_name": "Game Ratings",
+    "description": "Steam review score and Metacritic score under the game logo, plus size on disk under library covers.",
+    "version": "1.0.0",
+    "backendType": "lua"
+}

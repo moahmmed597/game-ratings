@@ -1,0 +1,4 @@
+plugins/game-ratings/backend/*.json
+!plugins/game-ratings/backend/igdb.example.json
+__pycache__/
+*.log
