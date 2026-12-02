@@ -83,16 +83,68 @@ Game Ratings is a plugin for **[Millennium](https://steambrew.app)** (the Steam 
 
 ### 📥 Install
 
-1. Install **[Millennium](https://steambrew.app)**.
-2. Copy `plugins/game-ratings` (and, if you use Easy SteamGrid, `plugins/steam-easygrid-fix` over your `steam-easygrid` folder) into
-   `C:\Program Files (x86)\Steam\millennium\plugins\`
-3. Restart Steam → **Millennium → Plugins** → enable **Game Ratings**.
-4. Settings: **Millennium → Game Ratings** (every feature has its own switch and icon).
+**Before you start:** Windows, Steam installed in the normal place (`C:\Program Files (x86)\Steam`). Takes about 5 minutes.
 
-**Optional**
-- IGDB scores: rename `backend/igdb.example.json` to `igdb.json` and put your free Twitch *Client ID / Secret* in it.
-- Save backups: download Ludusavi and set its path in **Save backups**.
-- SteamGridDB images: put your SteamGridDB API key in Easy SteamGrid's settings.
+**Step 1 — Millennium**
+1. Go to **[steambrew.app](https://steambrew.app)** and download the Millennium installer.
+2. Close Steam completely (right-click the Steam icon near the clock → **Exit**).
+3. Run the installer and follow it. Open Steam again: you'll now see **Millennium** in Steam's settings.
+
+**Step 2 — download this plugin**
+1. On this page click the green **Code** button → **Download ZIP**
+   (or use this direct link: **[game-ratings-main.zip](https://github.com/moahmmed597/game-ratings/archive/refs/heads/main.zip)**).
+2. Unzip it anywhere (right-click → *Extract All*).
+
+**Step 3 — copy it into Steam**
+1. Close Steam completely again.
+2. From the unzipped folder, copy the folder `plugins\game-ratings`
+3. Paste it into `C:\Program Files (x86)\Steam\millennium\plugins\`
+   → you should end up with `...\millennium\plugins\game-ratings\plugin.json`
+
+**Step 4 — turn it on**
+1. Open Steam → **Steam → Settings → Millennium → Plugins** → enable **Game Ratings** → restart Steam when asked.
+2. Its settings are in **Millennium → Game Ratings**. Every feature has its own switch.
+
+**Optional extras**
+- **SG button / custom images:** install the **[Easy SteamGrid](https://github.com/luthor112/steam-easygrid)** plugin first, then copy `plugins\steam-easygrid-fix\*` *over* its folder (`...\millennium\plugins\steam-easygrid\`) and put your free [SteamGridDB API key](https://www.steamgriddb.com/profile/preferences/api) in its settings.
+- **IGDB scores:** in `...\plugins\game-ratings\backend\` rename `igdb.example.json` to `igdb.json` and put a free Twitch *Client ID / Secret* in it ([how to get one](https://api-docs.igdb.com/#account-creation)).
+- **Save backups:** download [Ludusavi](https://github.com/mtkennerly/ludusavi/releases), unzip it, and set the path to `ludusavi.exe` in **Game Ratings → Save backups**.
+
+**Update:** download the ZIP again and copy `plugins\game-ratings` over the old one (your settings are kept). **Remove:** delete the `game-ratings` folder.
+
+### 🤖 Install it with an AI assistant
+
+Not comfortable copying folders? Copy the text below (the copy button is at the top-right of the box) and paste it into an AI assistant.
+- Assistants that can use your computer (**Claude Code, Antigravity, Cursor, Copilot agent**…) will do the steps for you and ask before each one.
+- Chat assistants (**ChatGPT, Claude, Gemini**…) will walk you through it one step at a time.
+
+```text
+Help me install the "Game Ratings" Millennium plugin for Steam on Windows.
+Repository: https://github.com/moahmmed597/game-ratings
+
+Rules:
+- Only download from steambrew.app and the GitHub repository above. Nothing else.
+- Never ask for, read or touch my Steam password, Steam Guard codes, login files
+  (config\loginusers.vdf, ssfn* files) or anything in my Steam account.
+- Ask me before every step that changes something, and tell me what it will do.
+- If you cannot run commands on my PC, guide me one step at a time and wait for me.
+
+Steps:
+1. Check whether Millennium is already installed: the folder
+   "C:\Program Files (x86)\Steam\millennium" exists (Steam might be installed elsewhere,
+   check with me). If not, have me download and run the installer from https://steambrew.app
+2. Download https://github.com/moahmmed597/game-ratings/archive/refs/heads/main.zip
+   and extract it to a temporary folder.
+3. Make sure Steam is fully closed (no steam.exe running).
+4. Copy the folder "plugins\game-ratings" from the extracted files into
+   "<Steam folder>\millennium\plugins\" (if an old copy exists, overwrite its files
+   but keep any .json files in its "backend" folder - those are my settings).
+5. Start Steam, then tell me to open Steam > Settings > Millennium > Plugins,
+   enable "Game Ratings" and restart Steam.
+6. Optional, only if I say yes: Easy SteamGrid + the "steam-easygrid-fix" files
+   from the same ZIP, IGDB keys (backend\igdb.example.json -> igdb.json),
+   and Ludusavi for save backups. Explain each one before doing it.
+7. Delete the temporary download folder and tell me what was installed.
 
 ### 🧰 Tools (`tools/steam-art-filler`)
 Python scripts that fill missing library art from SteamGridDB, give non-Steam shortcuts art and icons, and give emulators their console art. Each script explains its usage at the top.
@@ -164,16 +216,71 @@ Python scripts that fill missing library art from SteamGridDB, give non-Steam sh
 - رف *My order* في الصفحة الرئيسية: ألعابك بترتيبك أنت، ترتبها بالسحب.
 
 ### 📥 التثبيت
-1. ثبّت **[Millennium](https://steambrew.app)**.
-2. انسخ مجلد `plugins/game-ratings` (ولو تستخدم Easy SteamGrid انسخ `plugins/steam-easygrid-fix` فوق مجلد `steam-easygrid`) إلى:
-   `C:\Program Files (x86)\Steam\millennium\plugins\`
-3. أعد تشغيل ستيم ← **Millennium ← Plugins** ← فعّل **Game Ratings**.
-4. الإعدادات: **Millennium ← Game Ratings**، وكل ميزة لها مفتاحها وأيقونتها.
 
-**اختياري**
-- تقييمات IGDB: غيّر اسم `backend/igdb.example.json` إلى `igdb.json` وحط فيه Client ID وSecret من حساب Twitch مجاني.
-- النسخ الاحتياطي: حمّل Ludusavi وحط مساره في قسم **Save backups**.
-- صور SteamGridDB: حط مفتاح SteamGridDB في إعدادات Easy SteamGrid.
+**قبل لا تبدأ:** تحتاج ويندوز، وستيم مثبت في مكانه العادي (`C:\Program Files (x86)\Steam`). يأخذ حوالي ٥ دقايق.
+
+**الخطوة ١: ثبّت Millennium**
+1. ادخل **[steambrew.app](https://steambrew.app)** وحمّل برنامج تثبيت Millennium.
+2. سكّر ستيم كامل: كليك يمين على أيقونة ستيم جنب الساعة ← **Exit**.
+3. شغّل برنامج التثبيت وكمّل خطواته، وبعدها افتح ستيم. بيطلع لك قسم **Millennium** في إعدادات ستيم.
+
+**الخطوة ٢: حمّل الإضافة**
+1. في هذي الصفحة اضغط الزر الأخضر **Code** ← **Download ZIP**،
+   أو حمّلها من الرابط المباشر: **[game-ratings-main.zip](https://github.com/moahmmed597/game-ratings/archive/refs/heads/main.zip)**.
+2. فك الضغط في أي مكان: كليك يمين ← *Extract All*.
+
+**الخطوة ٣: انسخها داخل ستيم**
+1. سكّر ستيم كامل مرة ثانية.
+2. من المجلد اللي فكيته، انسخ مجلد `plugins\game-ratings`
+3. والصقه في `C:\Program Files (x86)\Steam\millennium\plugins\`
+   ← لازم يصير عندك الملف `...\millennium\plugins\game-ratings\plugin.json`
+
+**الخطوة ٤: شغّلها**
+1. افتح ستيم ← **Steam ← Settings ← Millennium ← Plugins** ← فعّل **Game Ratings** ← وأعد تشغيل ستيم لما يطلب منك.
+2. إعداداتها في **Millennium ← Game Ratings**، وكل ميزة لها مفتاح تشغيل وإيقاف.
+
+**إضافات اختيارية**
+- **زر SG وتغيير الصور:** ثبّت إضافة **[Easy SteamGrid](https://github.com/luthor112/steam-easygrid)** أول، بعدين انسخ محتويات `plugins\steam-easygrid-fix` *فوق* مجلدها (`...\millennium\plugins\steam-easygrid\`)، وحط [مفتاح SteamGridDB](https://www.steamgriddb.com/profile/preferences/api) المجاني في إعداداتها.
+- **تقييمات IGDB:** في المجلد `...\plugins\game-ratings\backend\` غيّر اسم `igdb.example.json` إلى `igdb.json`، وحط فيه Client ID وSecret من حساب Twitch مجاني ([طريقة الحصول عليها](https://api-docs.igdb.com/#account-creation)).
+- **النسخ الاحتياطي للسيفات:** حمّل [Ludusavi](https://github.com/mtkennerly/ludusavi/releases) وفك ضغطه، وحط مسار `ludusavi.exe` في **Game Ratings ← Save backups**.
+
+**التحديث:** حمّل الـZIP من جديد وانسخ `plugins\game-ratings` فوق القديم، وإعداداتك تبقى. **الحذف:** احذف مجلد `game-ratings`.
+
+### 🤖 ثبّتها بمساعدة الذكاء الاصطناعي
+
+ما تبي تتعب بنسخ المجلدات؟ انسخ النص اللي تحت (زر النسخ فوق يمين المربع) والصقه عند أي مساعد ذكاء اصطناعي.
+- المساعدات اللي تقدر تشتغل على جهازك (**Claude Code وAntigravity وCursor وCopilot**…) تسوي الخطوات عنك وتستأذنك قبل كل خطوة.
+- مساعدات المحادثة (**ChatGPT وClaude وGemini**…) تمشي معك خطوة خطوة.
+
+النص بالإنقليزي عشان كل المساعدات تفهمه بدقة، واكتب بعده *«كلمني بالعربي»* لو تبيه يرد عليك بالعربي.
+
+```text
+Help me install the "Game Ratings" Millennium plugin for Steam on Windows.
+Repository: https://github.com/moahmmed597/game-ratings
+
+Rules:
+- Only download from steambrew.app and the GitHub repository above. Nothing else.
+- Never ask for, read or touch my Steam password, Steam Guard codes, login files
+  (config\loginusers.vdf, ssfn* files) or anything in my Steam account.
+- Ask me before every step that changes something, and tell me what it will do.
+- If you cannot run commands on my PC, guide me one step at a time and wait for me.
+
+Steps:
+1. Check whether Millennium is already installed: the folder
+   "C:\Program Files (x86)\Steam\millennium" exists (Steam might be installed elsewhere,
+   check with me). If not, have me download and run the installer from https://steambrew.app
+2. Download https://github.com/moahmmed597/game-ratings/archive/refs/heads/main.zip
+   and extract it to a temporary folder.
+3. Make sure Steam is fully closed (no steam.exe running).
+4. Copy the folder "plugins\game-ratings" from the extracted files into
+   "<Steam folder>\millennium\plugins\" (if an old copy exists, overwrite its files
+   but keep any .json files in its "backend" folder - those are my settings).
+5. Start Steam, then tell me to open Steam > Settings > Millennium > Plugins,
+   enable "Game Ratings" and restart Steam.
+6. Optional, only if I say yes: Easy SteamGrid + the "steam-easygrid-fix" files
+   from the same ZIP, IGDB keys (backend\igdb.example.json -> igdb.json),
+   and Ludusavi for save backups. Explain each one before doing it.
+7. Delete the temporary download folder and tell me what was installed.
 
 ### 🧰 الأدوات (`tools/steam-art-filler`)
 سكربتات بايثون تعبّي صور المكتبة الناقصة من SteamGridDB، وتعطي الألعاب اللي برا ستيم صور وأيقونات، وتعطي المحاكيات صور الأجهزة. طريقة استخدام كل سكربت مكتوبة في أوله.
