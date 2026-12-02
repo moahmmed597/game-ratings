@@ -145,6 +145,7 @@ Steps:
    from the same ZIP, IGDB keys (backend\igdb.example.json -> igdb.json),
    and Ludusavi for save backups. Explain each one before doing it.
 7. Delete the temporary download folder and tell me what was installed.
+```
 
 ### 🧰 Tools (`tools/steam-art-filler`)
 Python scripts that fill missing library art from SteamGridDB, give non-Steam shortcuts art and icons, and give emulators their console art. Each script explains its usage at the top.
@@ -254,6 +255,8 @@ Python scripts that fill missing library art from SteamGridDB, give non-Steam sh
 
 النص بالإنقليزي عشان كل المساعدات تفهمه بدقة، واكتب بعده *«كلمني بالعربي»* لو تبيه يرد عليك بالعربي.
 
+<div dir="ltr">
+
 ```text
 Help me install the "Game Ratings" Millennium plugin for Steam on Windows.
 Repository: https://github.com/moahmmed597/game-ratings
@@ -281,6 +284,9 @@ Steps:
    from the same ZIP, IGDB keys (backend\igdb.example.json -> igdb.json),
    and Ludusavi for save backups. Explain each one before doing it.
 7. Delete the temporary download folder and tell me what was installed.
+```
+
+</div>
 
 ### 🧰 الأدوات (`tools/steam-art-filler`)
 سكربتات بايثون تعبّي صور المكتبة الناقصة من SteamGridDB، وتعطي الألعاب اللي برا ستيم صور وأيقونات، وتعطي المحاكيات صور الأجهزة. طريقة استخدام كل سكربت مكتوبة في أوله.
