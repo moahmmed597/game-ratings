@@ -124,6 +124,7 @@ let PluginEntryPointMain = function () {
 .gr-badge small.igdbl{color:#d2b8ff}.gr-badge small.pos{color:#66c0f4}.gr-badge small.mix{color:#e2c37e}.gr-badge small.neg{color:#ff7a50}
 .gr-badge[data-link]{cursor:pointer}
 .gr-size{pointer-events:none}
+.gr-cover,.gr-ach,.gr-estpill{contain:layout paint style}
 .gr-badges{flex-wrap:wrap;row-gap:12px}
 .gr-awardpill{flex-basis:100%;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#dfe3e8;cursor:pointer;
   text-shadow:0 1px 3px rgba(0,0,0,.85);letter-spacing:.2px}
@@ -466,6 +467,8 @@ html.gr-home ._3xRRJfD2xy95i9NhJxLTp0>._9sPoVBFyE_vE87mnZJ5aB:hover{width:272px!
 html.gr-home ._3xRRJfD2xy95i9NhJxLTp0>._276E6ijBpjMA2_iTxNhhjc{display:none!important}
 html.gr-home ._3xRRJfD2xy95i9NhJxLTp0>._9sPoVBFyE_vE87mnZJ5aB{position:relative}
 html.gr-home ._3cykd-VfN_xBxf3Qxriccm{transition:opacity .2s ease-in-out}
+html.gr-home ._1_yS5UP7el0aN4vntx3dx{transition:opacity .2s ease-in-out}
+html.gr-home body:not(:has(._9sPoVBFyE_vE87mnZJ5aB:hover)) ._1_yS5UP7el0aN4vntx3dx:not(:hover){opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 html.gr-home body:not(:has(._9sPoVBFyE_vE87mnZJ5aB:hover)) ._3cykd-VfN_xBxf3Qxriccm:not(:hover){opacity:0!important;visibility:hidden!important}
 html.gr-home body:has(._9sPoVBFyE_vE87mnZJ5aB:hover) ._3cykd-VfN_xBxf3Qxriccm,html.gr-home ._3cykd-VfN_xBxf3Qxriccm:hover{width:256px!important;opacity:1!important;visibility:visible!important}
 html.gr-home ._3xRRJfD2xy95i9NhJxLTp0>._9sPoVBFyE_vE87mnZJ5aB:not(:hover) *{visibility:hidden!important}
@@ -525,7 +528,7 @@ html.gr-home ._3xRRJfD2xy95i9NhJxLTp0>._3BFcmjAaMyP6GTPwc0VyWi{min-width:0!impor
 .gr-stars span.on{color:#ffcc34}
 .gr-stars span:hover{color:#ffe28a}
 .gr-status{cursor:pointer;font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#c7d5e0;padding:3px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.3)}
-.gr-ach{position:absolute;top:6px;left:6px;z-index:5;padding:3px 6px;border-radius:6px;background:rgba(10,12,16,.72);backdrop-filter:blur(4px);
+.gr-ach{position:absolute;top:6px;left:6px;z-index:5;padding:3px 6px;border-radius:6px;background:rgba(10,12,16,.86);
   font-family:inherit;font-size:12px;font-weight:700;line-height:1;color:#e2c37e;pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,.5)}
 .gr-ach.full{color:#1a1a1a;background:#ffcc34}
 .gr-trailer{position:relative;cursor:pointer;border-radius:6px;overflow:hidden}
@@ -545,10 +548,10 @@ html.gr-home ._3xRRJfD2xy95i9NhJxLTp0>._3BFcmjAaMyP6GTPwc0VyWi{min-width:0!impor
 .gr-row{display:flex;align-items:center;gap:20px;white-space:nowrap}
 .gr-desc{max-width:620px;font-size:15px;font-weight:500;line-height:1.4;color:#e6ebf0;text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.8);
   display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.gr-estpill{position:absolute;top:6px;left:6px;z-index:5;padding:3px 6px;border-radius:6px;background:rgba(10,12,16,.72);backdrop-filter:blur(4px);
+.gr-estpill{position:absolute;top:6px;left:6px;z-index:5;padding:3px 6px;border-radius:6px;background:rgba(10,12,16,.86);
   font-family:inherit;font-size:12px;font-weight:700;line-height:1;color:#c7d5e0;pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,.5)}
 .gr-cover{position:absolute;top:6px;right:6px;z-index:5;display:flex;align-items:center;gap:4px;padding:3px 6px 3px 4px;border-radius:6px;
-  background:rgba(10,12,16,.72);backdrop-filter:blur(4px);font-family:inherit;font-size:12px;font-weight:800;line-height:1;
+  background:rgba(10,12,16,.86);font-family:inherit;font-size:12px;font-weight:800;line-height:1;
   color:#66c0f4;pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,.5)}
 .gr-cover svg{height:14px;width:14px;flex:none}
 `;
@@ -1567,7 +1570,7 @@ html.gr-home ._3xRRJfD2xy95i9NhJxLTp0>._3BFcmjAaMyP6GTPwc0VyWi{min-width:0!impor
         let coverCache = null;
         function coverRead() { if (!coverCache) { try { coverCache = JSON.parse(localStorage.getItem(COVER_KEY) || "{}"); } catch { coverCache = {}; } } return coverCache; }
         let coverSaveTimer = null;
-        function coverSave() { clearTimeout(coverSaveTimer); coverSaveTimer = setTimeout(() => { try { localStorage.setItem(COVER_KEY, JSON.stringify(coverCache)); } catch { } }, 1000); }
+        function coverSave() { clearTimeout(coverSaveTimer); coverSaveTimer = setTimeout(() => { try { localStorage.setItem(COVER_KEY, JSON.stringify(coverCache)); } catch { } }, 4000); }
         const coverQueue = [], coverQueued = new Set();
         let coverActive = 0, rerunCovers = null;
         function pumpCovers() {
@@ -1588,7 +1591,7 @@ html.gr-home ._3xRRJfD2xy95i9NhJxLTp0>._3BFcmjAaMyP6GTPwc0VyWi{min-width:0!impor
                     } catch { }
                     if (!coverRead()[id] || coverRead()[id].t < Date.now() - 5000) coverRead()[id] = { t: Date.now(), p };
                     coverSave();
-                })().finally(() => { coverActive--; coverQueued.delete(id); if (rerunCovers) rerunCovers(); pumpCovers(); });
+                })().finally(() => { coverActive--; coverQueued.delete(id); coverVer++; if (rerunCovers) rerunCovers(); pumpCovers(); });
             }
         }
         function coverScore(appid) {
@@ -1610,7 +1613,7 @@ html.gr-home ._3xRRJfD2xy95i9NhJxLTp0>._3BFcmjAaMyP6GTPwc0VyWi{min-width:0!impor
             tag.dataset.appid = String(app.appid);
             tag.title = `Steam reviews: ${sc.p}% positive`;
             tag.innerHTML = `${ICON.steam}<span>${sc.p}%</span>`;
-            if (getComputedStyle(box).position === "static") box.style.position = "relative";
+            makeRel(box);
             box.appendChild(tag);
         }
 
@@ -1634,7 +1637,7 @@ html.gr-home ._3xRRJfD2xy95i9NhJxLTp0>._3BFcmjAaMyP6GTPwc0VyWi{min-width:0!impor
                 try { v = unquote(await getSizeEstimate({ a_appid: id })) || ""; } catch { }
                 estRead()[id] = v;   // "" = store lists no size; remembered so we never ask again
                 estSave();
-            })().finally(() => { estBusy = false; estQueued.delete(id); if (rerunEst) rerunEst(); setTimeout(pumpEst, 400); });
+            })().finally(() => { estBusy = false; estQueued.delete(id); coverVer++; if (rerunEst) rerunEst(); setTimeout(pumpEst, 400); });
         }
         function sizeEstimate(appid) {
             const c = estRead();
@@ -1643,52 +1646,63 @@ html.gr-home ._3xRRJfD2xy95i9NhJxLTp0>._3BFcmjAaMyP6GTPwc0VyWi{min-width:0!impor
             return null;
         }
 
+        const relBoxes = new WeakSet();
+        function makeRel(box) { if (relBoxes.has(box)) return; relBoxes.add(box); if (getComputedStyle(box).position === "static") box.style.position = "relative"; }
+        const boxSig = new WeakMap();
+        let coverVer = 0;   // bumped when new scores / sizes arrive or settings change
+        const sigOf = (box, holder, app) => (app ? app.appid + ":" + (app.installed ? 1 : 0) + ":" + (app.size_on_disk || 0) : "-") + "|" + coverVer + "|" + box.childElementCount + "|" + holder.childElementCount;
         function decorateCovers(doc, mod) {
             const boxes = doc.querySelectorAll(`.${mod.LibraryItemBox}`);
             for (const box of boxes) {
                 const holder = box.parentElement;
                 if (!holder) continue;
                 const app = appFromElement(box);
-                try { decorateScore(doc, box, app); } catch (e) { }
-                try { decorateAchievements(doc, box, app); } catch (e) { }
-                const existing = holder.querySelector(":scope > .gr-size");
-                if (!app) { if (existing) existing.remove(); continue; }
-                // Steam already shows the size itself when sorting by size: don't duplicate it.
-                const steamTag = [...holder.querySelectorAll(`:scope > .${mod.LibraryItemBoxSubscript}`)].find((e) => !e.classList.contains("gr-size"));
-                if (steamTag) { if (existing) existing.remove(); continue; }
-                let text = null, est = false;
-                const pill = box.querySelector(":scope > .gr-estpill");
-                if (pill && (app.installed || !FEAT.estSizes)) pill.remove();
-                if (app.installed && app.size_on_disk && Number(app.size_on_disk) > 0 && FEAT.coverSizes) {
-                    text = formatBytes(Number(app.size_on_disk));
-                    if (pill) pill.remove();
-                } else if (!app.installed && app.appid > 0 && app.appid < 0x7fffffff && FEAT.estSizes) {
-                    // not installed: Steam's own download button sits in the bottom bar, so put the
-                    // estimate in a small pill at the top-left of the cover instead
-                    const e = sizeEstimate(app.appid);
-                    if (existing) existing.remove();
-                    if (!e) { if (pill) pill.remove(); continue; }
-                    if (pill && pill.dataset.appid === String(app.appid)) continue;
-                    if (pill) pill.remove();
-                    const t = doc.createElement("div");
-                    t.className = "gr-estpill";
-                    t.dataset.appid = String(app.appid);
-                    t.title = `Not installed — needs about ${e} (from the store's requirements)`;
-                    t.textContent = "~" + e;
-                    if (getComputedStyle(box).position === "static") box.style.position = "relative";
-                    box.appendChild(t);
-                    continue;
-                }
-                if (!text) { if (existing) existing.remove(); continue; }
-                if (existing && existing.dataset.appid === String(app.appid) && existing.textContent === text) continue;
-                if (existing) existing.remove();
-                const tag = doc.createElement("div");
-                tag.className = `${mod.LibraryItemBoxSubscript} gr-size` + (est ? " gr-est" : "");
-                tag.dataset.appid = String(app.appid);
-                tag.title = est ? `Not installed — needs about ${text.slice(1)} (from the store's requirements)` : `Size on disk: ${text}`;
-                tag.textContent = text;
-                holder.appendChild(tag);
+                if (boxSig.get(box) === sigOf(box, holder, app)) continue;   // nothing changed for this cover
+                try { decorateBox(doc, mod, box, holder, app); } catch (e) { }
+                boxSig.set(box, sigOf(box, holder, app));
             }
+        }
+        function decorateBox(doc, mod, box, holder, app) {
+            try { decorateScore(doc, box, app); } catch (e) { }
+            try { decorateAchievements(doc, box, app); } catch (e) { }
+            const existing = holder.querySelector(":scope > .gr-size");
+            if (!app) { if (existing) existing.remove(); return; }
+            // Steam already shows the size itself when sorting by size: don't duplicate it.
+            const steamTag = [...holder.querySelectorAll(`:scope > .${mod.LibraryItemBoxSubscript}`)].find((e) => !e.classList.contains("gr-size"));
+            if (steamTag) { if (existing) existing.remove(); return; }
+            let text = null, est = false;
+            const pill = box.querySelector(":scope > .gr-estpill");
+            if (pill && (app.installed || !FEAT.estSizes)) pill.remove();
+            if (app.installed && app.size_on_disk && Number(app.size_on_disk) > 0 && FEAT.coverSizes) {
+                text = formatBytes(Number(app.size_on_disk));
+                if (pill) pill.remove();
+            } else if (!app.installed && app.appid > 0 && app.appid < 0x7fffffff && FEAT.estSizes) {
+                // not installed: Steam's own download button sits in the bottom bar, so put the
+                // estimate in a small pill at the top-left of the cover instead
+                const e = sizeEstimate(app.appid);
+                if (existing) existing.remove();
+                if (!e) { if (pill) pill.remove(); return; }
+                if (pill && pill.dataset.appid === String(app.appid)) return;
+                if (pill) pill.remove();
+                const t = doc.createElement("div");
+                t.className = "gr-estpill";
+                t.dataset.appid = String(app.appid);
+                t.title = `Not installed — needs about ${e} (from the store's requirements)`;
+                t.textContent = "~" + e;
+                makeRel(box);
+                box.appendChild(t);
+                return;
+            }
+            if (!text) { if (existing) existing.remove(); return; }
+            if (existing && existing.dataset.appid === String(app.appid) && existing.textContent === text) return;
+            if (existing) existing.remove();
+            const tag = doc.createElement("div");
+            tag.className = `${mod.LibraryItemBoxSubscript} gr-size` + (est ? " gr-est" : "");
+            tag.dataset.appid = String(app.appid);
+            tag.title = est ? `Not installed — needs about ${text.slice(1)} (from the store's requirements)` : `Size on disk: ${text}`;
+            tag.textContent = text;
+            holder.appendChild(tag);
+
         }
 
         function startCoverSizes(popup) {
@@ -1696,13 +1710,17 @@ html.gr-home ._3xRRJfD2xy95i9NhJxLTp0>._3BFcmjAaMyP6GTPwc0VyWi{min-width:0!impor
             ensureStyle(doc);
             const mod = M.findModule((e) => e.LibraryItemBox && e.LibraryItemBoxSubscript);
             if (!mod) { console.warn(LOG, "capsule module not found; size labels disabled"); return; }
-            let queued = false;
+            let queued = false, lastScroll = 0;
+            doc.addEventListener("scroll", () => { lastScroll = performance.now(); }, { capture: true, passive: true });
+            doc.addEventListener("wheel", () => { lastScroll = performance.now(); }, { capture: true, passive: true });
             const run = () => {
+                // never touch the DOM while the user is scrolling: wait until the grid settles
+                if (performance.now() - lastScroll < 220) { setTimeout(run, 160); return; }
                 queued = false;
                 let path = uiPath().replace(/^\/routes/, "");
                 if (!path.startsWith("/library")) return;   // stay idle in the store / community
                 try { decorateCovers(doc, mod); } catch (e) { console.error(LOG, "covers", e); }
-                rerunCovers = () => { if (!queued) { queued = true; setTimeout(run, 300); } };
+                rerunCovers = () => { if (!queued) { queued = true; setTimeout(() => (window.requestIdleCallback || setTimeout)(run, { timeout: 600 }), 300); } };
                 rerunEst = rerunCovers;
             };
             const obs = new MutationObserver((muts) => {
@@ -2999,7 +3017,7 @@ html.gr-home ._3xRRJfD2xy95i9NhJxLTp0>._3BFcmjAaMyP6GTPwc0VyWi{min-width:0!impor
             t.textContent = text;
             // sit under the size pill when the game isn't installed
             if (box.querySelector(":scope > .gr-estpill")) t.style.top = "30px";
-            if (getComputedStyle(box).position === "static") box.style.position = "relative";
+            makeRel(box);
             box.appendChild(t);
         }
 
@@ -3738,7 +3756,7 @@ html.gr-home ._3xRRJfD2xy95i9NhJxLTp0>._3BFcmjAaMyP6GTPwc0VyWi{min-width:0!impor
             try {
                 const doc = uiPopup()?.m_popup?.document;
                 if (doc) doc.querySelectorAll(".gr-badges").forEach((e) => e.remove());
-                if (rerunCovers) rerunCovers();
+                coverVer++; if (rerunCovers) rerunCovers();
             } catch { }
         }
 
