@@ -1647,7 +1647,8 @@ html.gr-home ._3xRRJfD2xy95i9NhJxLTp0>._3BFcmjAaMyP6GTPwc0VyWi{min-width:0!impor
         }
 
         const relBoxes = new WeakSet();
-        function makeRel(box) { if (relBoxes.has(box)) return; relBoxes.add(box); if (getComputedStyle(box).position === "static") box.style.position = "relative"; }
+        let boxNeedsRel = null;
+        function makeRel(box) { if (relBoxes.has(box)) return; relBoxes.add(box); if (boxNeedsRel === null) boxNeedsRel = getComputedStyle(box).position === "static"; if (boxNeedsRel) box.style.position = "relative"; }
         const boxSig = new WeakMap();
         let coverVer = 0;   // bumped when new scores / sizes arrive or settings change
         const sigOf = (box, holder, app) => (app ? app.appid + ":" + (app.installed ? 1 : 0) + ":" + (app.size_on_disk || 0) : "-") + "|" + coverVer + "|" + box.childElementCount + "|" + holder.childElementCount;
@@ -1710,12 +1711,9 @@ html.gr-home ._3xRRJfD2xy95i9NhJxLTp0>._3BFcmjAaMyP6GTPwc0VyWi{min-width:0!impor
             ensureStyle(doc);
             const mod = M.findModule((e) => e.LibraryItemBox && e.LibraryItemBoxSubscript);
             if (!mod) { console.warn(LOG, "capsule module not found; size labels disabled"); return; }
-            let queued = false, lastScroll = 0;
-            doc.addEventListener("scroll", () => { lastScroll = performance.now(); }, { capture: true, passive: true });
-            doc.addEventListener("wheel", () => { lastScroll = performance.now(); }, { capture: true, passive: true });
+            let queued = false;
+            const win = doc.defaultView || window;
             const run = () => {
-                // never touch the DOM while the user is scrolling: wait until the grid settles
-                if (performance.now() - lastScroll < 220) { setTimeout(run, 160); return; }
                 queued = false;
                 let path = uiPath().replace(/^\/routes/, "");
                 if (!path.startsWith("/library")) return;   // stay idle in the store / community
@@ -1728,7 +1726,7 @@ html.gr-home ._3xRRJfD2xy95i9NhJxLTp0>._3BFcmjAaMyP6GTPwc0VyWi{min-width:0!impor
                 // ignore mutations caused only by our own labels
                 if (muts.every((m) => [...m.addedNodes, ...m.removedNodes].every((n) => n.classList?.contains?.("gr-size") || n.classList?.contains?.("gr-cover") || n.classList?.contains?.("gr-estpill") || n.classList?.contains?.("gr-ach")))) return;
                 queued = true;
-                setTimeout(run, 250);
+                win.requestAnimationFrame(run);   // same frame the cover appears; unchanged covers are skipped, so this is cheap
             });
             obs.observe(doc.body, { subtree: true, childList: true });
             run();
